@@ -1,29 +1,63 @@
-https://internetworkingsolutions.cc/sitemap.xml
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-<url>
-<loc>https://www.internetworkingsolutions.cc/services/intruder-alarm.html</loc>
-</url>
-
-<url>
-<loc>https://www.internetworkingsolutions.cc/services/electrical.html</loc>
-</url>
-
-<url>
-<loc>https://www.internetworkingsolutions.cc/services/access-control.html</loc>
-</url>
-
-<url>
-<loc>https://www.internetworkingsolutions.cc/services/cctv-installation.html</loc>
-</url>
-
-<url>
-<loc>https://www.internetworkingsolutions.cc/services/network-cabling.html</loc>
-</url>
-
-<url>
-<loc>https://www.internetworkingsolutions.cc/services/fiber-optic.html</loc>
-</url>
-
+  <url>
+    <loc>https://internetworkingsolutions.cc/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://internetworkingsolutions.cc/about.html</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://internetworkingsolutions.cc/contact.html</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://internetworkingsolutions.cc/portfolio/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://internetworkingsolutions.cc/portfolio/project1.html</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://internetworkingsolutions.cc/portfolio/project2.html</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://internetworkingsolutions.cc/services/cctv-installation.html</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://internetworkingsolutions.cc/services/campus-wifi.html</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://internetworkingsolutions.cc/services/network-cabling.html</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://internetworkingsolutions.cc/services/fiber-optic.html</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://internetworkingsolutions.cc/services/access-control.html</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://internetworkingsolutions.cc/services/intruder-alarm.html</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://internetworkingsolutions.cc/services/ipbx.html</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://internetworkingsolutions.cc/services/electrical.html</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://internetworkingsolutions.cc/services/web-hosting.html</loc>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>
