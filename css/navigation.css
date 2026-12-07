@@ -356,3 +356,8 @@ body{
 .nav-link:hover {
   color: #00a651;
 }
+
+/* Consistent, clearly visible company logo on every branded page */
+.site-header .logo img{height:64px!important;width:auto;max-width:220px;object-fit:contain;display:block}
+@media(max-width:768px){.site-header .logo img{height:56px!important;max-width:190px}}
+@media(max-width:480px){.site-header .logo img{height:50px!important;max-width:165px}}
