@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   if(!navigator.onLine){message("You appear to be offline. Check your connection and try again.","error");return;}
   const customerEmail=value("email");if(!customerEmail){field("email")?.focus();message("Please enter a valid email address for your confirmation.","error");return;}
   sending=true;busy(true);message("Sending your enquiry to "+CONFIG.businessName+"...","loading");
-  const params={name:value("name"),company:value("company"),phone:value("phone"),email:customerEmail,service:value("service"),project_type:value("project_type"),project_size:value("project_size"),project_location:value("project_location"),budget:value("budget"),timeline:value("timeline"),message:value("message"),business_name:CONFIG.businessName,title:"New project enquiry - "+CONFIG.businessName,source_website:"Internetworking Solutions Website",user_email:customerEmail,to_email:customerEmail};
+  const params={name:value("name"),company:value("company"),phone:value("phone"),email:customerEmail,service:value("service"),project_location:value("project_location"),budget:value("budget"),timeline:value("timeline"),message:value("message"),business_name:CONFIG.businessName,title:"New project enquiry - "+CONFIG.businessName,source_website:"Internetworking Solutions Website",user_email:customerEmail,to_email:customerEmail};
   try{
    window.emailjs.init({publicKey:CONFIG.publicKey});
    const notification=await window.emailjs.sendForm(CONFIG.serviceId,CONFIG.notificationTemplate,form);
