@@ -494,45 +494,44 @@ contact you with a professional consultation and quotation.
 </p>
 
 <form id="contact-form" class="lead-form">
-
-<input type="hidden" name="title" value="New ICT Infrastructure Request">
-
+<input type="hidden" name="title" value="New project enquiry - Internetworking Solutions Ltd">
+<input type="hidden" name="business_name" value="Internetworking Solutions Ltd">
+<input type="hidden" name="source_website" value="Internetworking Solutions Website">
 <div class="form-row">
-<input type="text" name="name" placeholder="Your Name" required>
-<input type="text" name="company" placeholder="Company / Institution">
+<label>Full Name *<input type="text" name="name" autocomplete="name" maxlength="100" placeholder="Your full name" required></label>
+<label>Company / Institution<input type="text" name="company" autocomplete="organization" maxlength="150" placeholder="Organisation name (optional)"></label>
 </div>
-
 <div class="form-row">
-<input type="tel" name="phone" placeholder="Phone Number" required>
-<input type="email" name="email" placeholder="Email Address" required>
+<label>Phone Number *<input type="tel" name="phone" autocomplete="tel" maxlength="25" placeholder="+254..." required></label>
+<label>Email Address *<input type="email" name="email" autocomplete="email" maxlength="150" placeholder="you@example.com" required></label>
 </div>
-
+<div class="form-row">
+<label>Service Required *
+<select name="service" required>
+<option value="">Select the service you need</option>
+<option>Structured cabling and fibre optics</option><option>Enterprise networking, LAN and WAN</option><option>Enterprise and campus Wi-Fi</option><option>CCTV and video surveillance</option><option>Access control and intruder alarms</option><option>IP PBX and VoIP communications</option><option>UPS and power backup</option><option>Network security and cybersecurity</option><option>Internet connectivity and wireless access</option><option>IT support and maintenance</option><option>Website design and hosting</option><option>Multiple services / complete project</option><option>General consultation / not sure</option>
+</select></label>
+<label>Project Type *
 <select name="project_type" required>
-<option value="">Select Project Type</option>
-<option>CCTV Surveillance Installation</option>
-<option>Enterprise WiFi Network</option>
-<option>Structured Cabling</option>
-<option>Access Control System</option>
-<option>IP PBX Telephone System</option>
-<option>Website Development & Hosting</option>
-</select>
-
-<select name="project_size">
-<option value="">Project Size</option>
-<option>Small Office</option>
-<option>School / Campus</option>
-<option>Apartment / Estate</option>
-<option>Hotel / Commercial Building</option>
-<option>Industrial Facility</option>
-</select>
-
-<textarea name="message" rows="6"
-placeholder="Describe your project requirements"></textarea>
-
-<button type="submit" class="cta">
-Submit Project Request
-</button>
-
+<option value="">Select project type</option>
+<option>CCTV Surveillance Installation</option><option>Enterprise Wi-Fi Network</option><option>Structured Cabling</option><option>Fibre Optic Installation / Splicing / OTDR</option><option>Access Control System</option><option>Intruder Alarm System</option><option>IP PBX / VoIP Telephone System</option><option>LAN / WAN Network Infrastructure</option><option>Network Security / Cybersecurity</option><option>UPS / Power Backup</option><option>Website Design / Development / Hosting</option><option>Multiple Services / Complete ICT Project</option><option>Other / Consultation</option>
+</select></label>
+</div>
+<div class="form-row">
+<label>Project Size
+<select name="project_size"><option value="">Select project size</option><option>Small Office</option><option>Medium Office</option><option>Large Office / Corporate</option><option>School / Campus</option><option>Apartment / Estate</option><option>Hotel / Commercial Building</option><option>Industrial Facility</option><option>Multi-site / Nationwide Deployment</option><option>Residential</option><option>Other / To be discussed</option></select></label>
+<label>Project Location *<input type="text" name="project_location" maxlength="150" placeholder="Town, county or project site" required></label>
+</div>
+<div class="form-row">
+<label>Estimated Budget
+<select name="budget"><option value="Not specified">Not specified</option><option>Below KES 50,000</option><option>KES 50,000 - 100,000</option><option>KES 100,000 - 500,000</option><option>KES 500,000 - 1 million</option><option>KES 1 million - 5 million</option><option>Above KES 5 million</option><option>To be discussed</option></select></label>
+<label>Project Timeline
+<select name="timeline"><option value="Not specified">Not specified</option><option>Immediately</option><option>Within 1 month</option><option>Within 3 months</option><option>Within 6 months</option><option>Long-term project</option></select></label>
+</div>
+<label>Project Description *<textarea name="message" rows="6" minlength="10" maxlength="5000" placeholder="Describe your requirements, approximate quantities, number of sites and any other useful details..." required></textarea></label>
+<div style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" class="cta" id="contact-submit">Submit Project Request</button>
+<p id="contact-form-status" role="status" aria-live="polite"></p>
 </form>
 
 </div>
@@ -1200,61 +1199,8 @@ Website Developed by <strong>Internetworking Solutions Ltd</strong>
 
 <script src="script.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-
-<script>
-(function(){
-emailjs.init("GnmCBmRqTNAZnYtY1");
-})();
-</script>
-
-<script>
-window.addEventListener("DOMContentLoaded", function(){
-
-  emailjs.init("GnmCBmRqTNAZnYtY1");
-
-  const form = document.getElementById("contact-form");
-
-  form.addEventListener("submit", function(event){
-    event.preventDefault();
-
-    // SEND TO ADMIN
-    emailjs.sendForm(
-      "service_3gwhh2g",        // Your service ID
-      "template_5h3nvaj",       // Admin template ID
-      form
-    )
-    .then(function(){
-
-      // SEND AUTO REPLY TO CLIENT
-      return emailjs.send(
-        "service_3gwhh2g",       // Your service ID
-        "template_88rjpqj", // Auto-reply template ID
-        {
-          name: form.name.value,
-          email: form.email.value,       // client email
-          company: form.company.value,
-          phone: form.phone.value,
-          project_type: form.project_type.value,
-          project_size: form.project_size.value,
-          message: form.message.value
-        }
-      );
-
-    })
-    .then(function(){
-      alert("Thank you! Your request has been received. You should also get a confirmation email shortly.");
-      form.reset();
-    })
-    .catch(function(error){
-      console.log(error);
-      alert("Submission failed. Please try again.");
-    });
-
-  });
-
-});
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="js/enquiry.js?v=20261208-harmonised"></script>
 
 <script>
 document.querySelectorAll(".read-toggle").forEach(btn => {
